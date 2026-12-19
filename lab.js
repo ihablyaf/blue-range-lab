@@ -18,7 +18,7 @@ function inCidr(address, cidr) {
 
 function readJson(path) { return JSON.parse(fs.readFileSync(path, 'utf8')); }
 function matches(rule, flow) {
-    return inCidR(flow.src, rule.src) && inCidR(flow.dst, rule.dst) &&
+    return inCidr(flow.src, rule.src) && inCidr(flow.dst, rule.dst) &&
         (rule.protocol === 'any' || rule.protocol === flow.protocol) &&
         (rule.port === 'any' || Number(rule.port) === Number(flow.port));
 }
