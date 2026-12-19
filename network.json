@@ -1,0 +1,72 @@
+{
+    "rules": [
+        {
+            "id": "allow-web",
+            "src": "10.10.0.0/24",
+            "dst": "10.20.0.10/32",
+            "protocol": "tcp",
+            "port": 443,
+            "action": "allow"
+        },
+        {
+            "id": "deny-db",
+            "src": "0.0.0.0/0",
+            "dst": "10.20.0.20/32",
+            "protocol": "tcp",
+            "port": 5432,
+            "action": "deny"
+        }
+    ],
+    "tests": [
+        {
+            "name": "client to web",
+            "flow": {
+                "src": "10.10.0.5",
+                "dst": "10.20.0.10",
+                "protocol": "tcp",
+                "port": 443
+            },
+            "expected": "allow"
+        },
+        {
+            "name": "client to database",
+            "flow": {
+                "src": "10.10.0.5",
+                "dst": "10.20.0.20",
+                "protocol": "tcp",
+                "port": 5432
+            },
+            "expected": "deny"
+        },
+        {
+            "name": "unlisted service",
+            "flow": {
+                "src": "10.10.0.5",
+                "dst": "10.20.0.10",
+                "protocol": "tcp",
+                "port": 22
+            },
+            "expected": "deny"
+        }
+    ],
+    "flows": [
+        {
+            "src": "10.10.0.5",
+            "dst": "10.20.0.10",
+            "protocol": "tcp",
+            "port": 443
+        },
+        {
+            "src": "10.10.0.5",
+            "dst": "10.20.0.20",
+            "protocol": "tcp",
+            "port": 5432
+        },
+        {
+            "src": "10.10.0.6",
+            "dst": "10.20.0.10",
+            "protocol": "tcp",
+            "port": 22
+        }
+    ]
+}
